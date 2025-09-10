@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 via-green-50 to-emerald-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 min-h-screen">
+
+  <!-- Navbar -->
+  <nav  class="bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 shadow-lg sticky top-0 z-50">
+    <div class="max-w-screen-xl flex items-center justify-between mx-auto p-4">
+      <span class="self-center text-xl font-extrabold whitespace-nowrap text-gray-900 dark:text-white flex items-center gap-2">
+      <span id="head"> 👋 Welcome </span>
+      </span>
+      <button onclick="logout()" 
+        class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-red-500 to-pink-600 rounded-lg shadow-md focus:ring-2 focus:ring-red-300 dark:focus:ring-red-800">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <section class="flex flex-col md:grid md:grid-cols-2 items-center justify-center gap-10 px-6 py-10 mx-auto max-w-6xl">
+
+    <!-- Employee Registration -->
+    <div class="w-full bg-white rounded-2xl shadow-2xl dark:border sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+      <div class="p-6 space-y-6 sm:p-8">
+        
+        <h1 class="text-3xl font-extrabold text-center leading-tight tracking-tight text-gray-900 dark:text-white bg-gradient-to-r from-green-600 via-lime-500 to-emerald-600 text-transparent bg-clip-text">
+          Employee Registration
+        </h1>
+
+        <form class="space-y-4 md:space-y-6" action="#">
+          <div>
+            <label for="emp_name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Full Name</label>
+            <input type="text" id="emp_name" placeholder="Enter full name"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+          
+          <div>
+            <label for="emp_id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Employee ID</label>
+            <input type="text" id="emp_id" placeholder="e.g. EMP123"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+
+          <div>
+            <label for="address" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Address</label>
+            <input type="text" id="address" placeholder="Address"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+
+          <div>
+            <label for="role" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Role</label>
+            <input type="text" id="role" placeholder="e.g. Manager, Developer"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+
+          <div>
+            <label for="experience" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Experience</label>
+            <input type="text" id="experience" placeholder="experience"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+
+          <div>
+            <label for="salary" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Salary</label>
+            <input type="number" id="salary" placeholder="salary"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          </div>
+
+          <button type="button" onclick="registerEmployee()" 
+           class="relative inline-flex w-full items-center justify-center px-5 py-2.5 overflow-hidden text-sm font-medium text-white rounded-lg shadow-lg group bg-gradient-to-r from-green-500 via-lime-500 to-emerald-500 focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800">
+            Register Employee
+          </button>
+
+          <p class="text-sm font-light text-gray-500 dark:text-gray-400 text-center">
+            Already registered? <a href="#" class="font-medium text-indigo-600 underline dark:text-indigo-400">Login here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Employee -->
+    <div class="w-full sm:max-w-md bg-white rounded-2xl shadow-2xl dark:border xl:p-6 dark:bg-gray-800 dark:border-gray-700">
+      <h2 class="text-2xl font-extrabold text-gray-900 dark:text-white mb-4 text-center bg-gradient-to-r from-blue-600 to-indigo-500 text-transparent bg-clip-text">
+        Search Employee
+      </h2>
+      <div class="flex">
+        <input type="text" id="search" placeholder="Enter Employee Name or ID"
+          class="flex-grow bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-l-lg focus:ring-indigo-500 focus:border-indigo-500 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        <button type="button" onclick="searchEmployee()" 
+          class="px-5 py-2 text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-r-lg focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-800">
+          Search
+        </button>
+      </div>
+      <div id="searchResult" class="mt-4 text-gray-700 dark:text-gray-300 text-sm"></div>
+    </div>
+
+  </section>
+  <script>
+    let userName=localStorage.getItem('name')
+    head.innerHTML=`👋Welcome ${fffffffffffffffffffffffffffffff}`
+
+    function registerEmployee(){
+        const employeeDetails={
+        Emp_Name:emp_name.value,
+        Emp_id:emp_id.value,
+        Emp_address:address.value,
+        Emp_role:role.value,
+        Emp_experience:experience.value,
+        Emp_salary:salary.value
+        }
+        console.log(employeeDetails);
+        if(employeeDetails.Emp_Name==''||employeeDetails.Emp_id==''||employeeDetails.Emp_address==''||employeeDetails.Emp_role==''||employeeDetails.Emp_experience==''||employeeDetails.Emp_salary==''){
+            alert("Please fill form")
+        }else{
+            if(employeeDetails.Emp_id in localStorage){
+              alert("Alerady existing")
+            }else{
+               alert("Employee Added Successfull")
+               localStorage.setItem(employeeDetails.Emp_id,JSON.stringify(employeeDetails))
+            }
+        }
+    }
+   function searchEmployee(){
+    let eid=document.getElementById('search').value
+    let result=document.getElementById('searchResult')
+    if(eid in localStorage){
+      let employee=JSON.parse(localStorage.getItem(eid))
+      console.log(employee);
+      result.innerHTML = `
+              <div class="p-4 border rounded-lg bg-gray-50 dark:bg-gray-700 shadow">
+                <p><strong>Name:</strong> ${employee.Emp_Name}</p>
+                <p><strong>ID:</strong> ${employee.Emp_id}</p>
+                <p><strong>Address:</strong> ${employee.Emp_address}</p>
+                <p><strong>Role:</strong> ${employee.Emp_role}</p>
+                <p><strong>Experience:</strong> ${employee.Emp_experience}</p>
+                <p><strong>Salary:</strong> ₹${employee.Emp_salary}</p>
+              </div>`;
+    }else{
+      alert("Employee Not Found")
+    }
+    
+
+   }
+    
+  </script>
+
+</body>
+</html>
